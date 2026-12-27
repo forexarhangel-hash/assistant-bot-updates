@@ -19,6 +19,7 @@ LEGACY_TMP = "/mnt/agents/.tmp"
 def run_one(script: Path) -> None:
     with tempfile.TemporaryDirectory(prefix=f"bot-test-{script.stem}-") as tmp:
         runtime = Path(tmp)
+        os.environ["BOT_TEST_DATA_DIR"] = str(runtime / "shared-data")
         source = script.read_text(encoding="utf-8")
         # Старые сценарии сохранены без изменения логики, но их пути переносимы в CI.
         source = source.replace(LEGACY_ROOT, "__CANONICAL_BOT_ROOT__")

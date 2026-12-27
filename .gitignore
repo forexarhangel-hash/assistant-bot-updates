@@ -8,3 +8,4 @@ agent/seed_*.json
 agent/caddy/
 connection.json
 .test-runtime/
+.test-data/

@@ -1,13 +1,14 @@
 import os, sys, json, time, types
 
-os.environ["DATA_DIR"] = "/mnt/agents/.tmp/testdata"
+ROOT = os.path.dirname(os.path.abspath(__file__))
+os.environ["DATA_DIR"] = os.environ.get("BOT_TEST_DATA_DIR", os.path.join(ROOT, ".test-data"))
 os.environ["TELEGRAM_BOT_TOKEN"] = "test-bot-token"
 os.environ["TELEGRAM_OWNER_ID"] = "111"
 os.environ["TODOIST_API_TOKEN"] = "test-todoist"
 os.environ["MOONSHOT_API_KEY"] = "test-moonshot"
 os.environ["AGENT_KEY"] = "secret-agent-key"
 
-sys.path.insert(0, "/mnt/agents/.tmp/bot_mail_pack11/agent")
+sys.path.insert(0, os.path.join(ROOT, "agent"))
 import app
 
 # Fake HTTP layer
