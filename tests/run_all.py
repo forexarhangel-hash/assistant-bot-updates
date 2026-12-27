@@ -9,6 +9,9 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+for import_root in (ROOT, ROOT / "agent"):
+    if str(import_root) not in sys.path:
+        sys.path.insert(0, str(import_root))
 LEGACY_ROOT = "/mnt/agents/.tmp/bot_mail_pack11"
 LEGACY_TMP = "/mnt/agents/.tmp"
 
@@ -39,7 +42,10 @@ def main() -> int:
     if len(scripts) < 2:
         raise RuntimeError("Тестовые сценарии не найдены")
     env = os.environ.copy()
-    env["PYTHONPATH"] = str(ROOT / "agent") + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+    python_paths = [str(ROOT), str(ROOT / "agent")]
+    if env.get("PYTHONPATH"):
+        python_paths.append(env["PYTHONPATH"])
+    env["PYTHONPATH"] = os.pathsep.join(python_paths)
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     print(f"Запущено сценариев: {len(scripts)}", flush=True)
     for index, script in enumerate(scripts, 1):

@@ -6,7 +6,7 @@ import shutil
 import sys
 import tempfile
 
-ROOT = Path('/mnt/agents/.tmp/bot_mail_pack11')
+ROOT = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('calendar_installer', ROOT / 'update_bot_calendar_pack9.py')
 installer = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(installer)
@@ -17,9 +17,9 @@ for name, expected in installer.EXPECTED_SHA256.items():
 
 
 def old_tree():
-    directory = Path(tempfile.mkdtemp(prefix='calendar_installer_', dir='/mnt/agents/.tmp'))
-    shutil.copy2('/mnt/agents/.tmp/bot_ufc_pack7/agent/app.py', directory / 'app.py')
-    shutil.copy2('/mnt/agents/.tmp/bot_ufc_pack7/agent/requirements.txt', directory / 'requirements.txt')
+    directory = Path(tempfile.mkdtemp(prefix='calendar_installer_'))
+    shutil.copy2(ROOT / 'tests' / 'fixtures' / 'app_4_4_5.py', directory / 'app.py')
+    shutil.copy2(ROOT / 'tests' / 'fixtures' / 'requirements_4_4_5.txt', directory / 'requirements.txt')
     (directory / '.env').write_text('TELEGRAM_BOT_TOKEN=old-token\nAGENT_KEY=old-agent-key\n', encoding='utf-8')
     os.chmod(directory / '.env', 0o600)
     return directory
@@ -32,7 +32,7 @@ def run(directory, *extra):
 
 # Фактический app.py с VPS: все правки применяются, контур ЗУ сохраняется.
 dir_live = old_tree()
-shutil.copy2('/mnt/agents/temp/app.py', dir_live / 'app.py')
+shutil.copy2(ROOT / 'tests' / 'fixtures' / 'app_live_with_zu.py', dir_live / 'app.py')
 run(dir_live, '--no-deploy')
 live_result = (dir_live / 'app.py').read_text(encoding='utf-8')
 for marker in ('import zu_workspace', 'ZU_WS = zu_workspace.ZuWorkspace(DATA_DIR)', '# ZU_BRIDGE_V1_API',

@@ -5,7 +5,7 @@ import shutil
 import sys
 import tempfile
 
-ROOT = Path('/mnt/agents/.tmp/bot_mail_pack11')
+ROOT = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('birthdays_installer', ROOT / 'update_bot_birthdays_pack10.py')
 installer = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(installer)
@@ -15,8 +15,8 @@ for name in installer.PAYLOADS:
 
 
 def old_tree():
-    directory = Path(tempfile.mkdtemp(prefix='birthdays_installer_', dir='/mnt/agents/.tmp'))
-    shutil.copy2('/mnt/agents/.tmp/app_patched_live.py', directory / 'app.py')
+    directory = Path(tempfile.mkdtemp(prefix='birthdays_installer_'))
+    shutil.copy2(ROOT / 'tests' / 'fixtures' / 'app_4_5_0.py', directory / 'app.py')
     (directory / '.env').write_text('AGENT_KEY=old-agent-key\n', encoding='utf-8')
     return directory
 
