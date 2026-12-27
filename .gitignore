@@ -1,0 +1,10 @@
+.env
+*.pyc
+__pycache__/
+.pytest_cache/
+agent/data/
+agent/backups/
+agent/seed_*.json
+agent/caddy/
+connection.json
+.test-runtime/
